@@ -1,4 +1,4 @@
-"""Streamlit dashboard. Run with `iv-spike dashboard` or `streamlit run src/iv_spike_monitor/dashboard.py`."""
+"""Streamlit dashboard. Run with `volspike dashboard` or `streamlit run src/volspike/dashboard.py`."""
 
 import sys
 import warnings
@@ -14,12 +14,12 @@ from plotly.subplots import make_subplots
 if __package__ in (None, ""):  # launched via `streamlit run path/to/dashboard.py`
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from iv_spike_monitor import ai_analyst  # noqa: E402
-from iv_spike_monitor.datasets import list_datasets  # noqa: E402
-from iv_spike_monitor.pipeline import analyze, brief_context  # noqa: E402
+from volspike import ai_analyst  # noqa: E402
+from volspike.datasets import list_datasets  # noqa: E402
+from volspike.pipeline import analyze, brief_context  # noqa: E402
 
 warnings.filterwarnings("ignore", category=FutureWarning)
-st.set_page_config(page_title="IV Spike Monitor", page_icon="📈", layout="wide")
+st.set_page_config(page_title="VolSpike", page_icon="📈", layout="wide")
 
 CALL, PUT = "#2563eb", "#ea580c"
 CONTRACT_COLORS = {"call": CALL, "put": PUT}
@@ -35,10 +35,10 @@ def pct(x: float) -> str:
 
 
 # ---------- Sidebar ----------
-st.sidebar.title("📈 IV Spike Monitor")
+st.sidebar.title("📈 VolSpike")
 files = list_datasets()
 if not files:
-    st.info("No snapshot logs found in data/raw or data/live. Run `iv-spike collect` first.")
+    st.info("No snapshot logs found in data/raw or data/live. Run `volspike collect` first.")
     st.stop()
 
 path = st.sidebar.selectbox("Snapshot log", files, format_func=lambda p: f"{p.parent.name}/{p.name}")

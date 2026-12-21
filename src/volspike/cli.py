@@ -1,4 +1,4 @@
-"""Command-line entry point: `iv-spike <command>`."""
+"""Command-line entry point: `volspike <command>`."""
 
 import argparse
 import warnings
@@ -80,7 +80,7 @@ def cmd_dashboard(_: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        prog="iv-spike", description="Options implied-volatility spike monitor"
+        prog="volspike", description="Options implied-volatility spike monitor"
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

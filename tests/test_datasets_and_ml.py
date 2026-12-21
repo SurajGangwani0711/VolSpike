@@ -4,9 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from iv_spike_monitor import datasets, insights, ml
-from iv_spike_monitor.collector import market_is_open
-from iv_spike_monitor.datasets import infer_spot
+from volspike import datasets, insights, ml
+from volspike.collector import market_is_open
+from volspike.datasets import infer_spot
 
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 
