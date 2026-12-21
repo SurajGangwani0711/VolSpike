@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from iv_spike_monitor.analytics import (
+from volspike.analytics import (
     add_flow_metrics,
     normalize_columns,
     select_strike_window,

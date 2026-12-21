@@ -1,8 +1,8 @@
 import pandas as pd
 
-from iv_spike_monitor.collector import Collector
-from iv_spike_monitor.config import Settings
-from iv_spike_monitor.polygon_client import PolygonError
+from volspike.collector import Collector
+from volspike.config import Settings
+from volspike.polygon_client import PolygonError
 
 
 def contract(strike: float, kind: str, delta: float, iv: float, volume: int) -> dict:

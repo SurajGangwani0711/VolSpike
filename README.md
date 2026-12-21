@@ -1,10 +1,10 @@
-# IV Spike Monitor
+# VolSpike
 
-[![tests](https://github.com/SurajGangwani0711/iv-spike-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/SurajGangwani0711/iv-spike-monitor/actions/workflows/tests.yml)
+[![tests](https://github.com/SurajGangwani0711/VolSpike/actions/workflows/tests.yml/badge.svg)](https://github.com/SurajGangwani0711/VolSpike/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Real-time options volatility intelligence for ETFs and stocks.** IV Spike Monitor streams near-the-money options chains from Polygon.io every minute, detects sudden implied-volatility (IV) spikes and unusual volume, forecasts which contracts are likely to spike next with machine learning, and has Claude write a plain-English desk note on what happened. Everything comes together in an interactive Streamlit dashboard.
+**Real-time options volatility intelligence for ETFs and stocks.** VolSpike streams near-the-money options chains from Polygon.io every minute, detects sudden implied-volatility (IV) spikes and unusual volume, forecasts which contracts are likely to spike next with machine learning, and has Claude write a plain-English desk note on what happened. Everything comes together in an interactive Streamlit dashboard.
 
 It was built to watch **IWM** (Russell 2000 ETF) 0DTE options and works for any optionable ticker (QQQ, AAPL, SPY, ...).
 
@@ -30,7 +30,7 @@ A sudden jump in implied volatility on a handful of strikes is often the first v
 | **ML: anomaly detection** | `IsolationForest` scores every contract-minute, surfacing unusual IV/volume combinations that a fixed threshold misses. |
 | **AI analyst** | Sends a compact, numbers-only summary to Claude (`claude-opus-5-5`), which returns a structured desk note: Summary, Volatility, Flow, Anomalies, Model read-out, Caveats. |
 | **Dashboard** | Streamlit + Plotly: KPI tiles, price/IV/skew timeline, volatility smile per snapshot, IV and volume heatmaps by strike × time, spike bubble chart, ML metrics, anomaly explorer and AI brief, with CSV export. |
-| **CLI** | `iv-spike collect · analyze · report · brief · dashboard` |
+| **CLI** | `volspike collect · analyze · report · brief · dashboard` |
 
 ## Architecture
 
@@ -54,13 +54,13 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone https://github.com/SurajGangwani0711/iv-spike-monitor.git
-cd iv-spike-monitor
+git clone https://github.com/SurajGangwani0711/VolSpike.git
+cd VolSpike
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
 cp .env.example .env          # add POLYGON_API_KEY (and optionally ANTHROPIC_API_KEY)
-iv-spike dashboard            # opens http://localhost:8501 on the bundled sample data
+volspike dashboard            # opens http://localhost:8501 on the bundled sample data
 ```
 
 The repository ships with four real capture sessions in `data/raw/`, so the dashboard, analysis and models work right away without any API key.
@@ -69,17 +69,17 @@ The repository ships with four real capture sessions in `data/raw/`, so the dash
 
 ```bash
 # Live collection: IWM, ATM ± 4 strikes, expiries within 7 days, every 60 s during market hours
-iv-spike collect
-iv-spike collect --ticker QQQ --strikes 6 --max-dte 2 --threshold 15
-iv-spike collect --once             # single snapshot (handy for cron / testing)
+volspike collect
+volspike collect --ticker QQQ --strikes 6 --max-dte 2 --threshold 15
+volspike collect --once             # single snapshot (handy for cron / testing)
 
 # Analysis of any log (.xlsx or .csv)
-iv-spike analyze data/raw/qqq_2026-01-02.xlsx
-iv-spike report  data/raw/iwm_2025-12-30.xlsx -o spikes.xlsx   # Excel of spike rows only
-iv-spike brief   data/raw/qqq_2026-01-02.xlsx                  # AI desk note (needs ANTHROPIC_API_KEY)
+volspike analyze data/raw/qqq_2026-01-02.xlsx
+volspike report  data/raw/iwm_2025-12-30.xlsx -o spikes.xlsx   # Excel of spike rows only
+volspike brief   data/raw/qqq_2026-01-02.xlsx                  # AI desk note (needs ANTHROPIC_API_KEY)
 
 # Dashboard
-iv-spike dashboard
+volspike dashboard
 ```
 
 Example `analyze` output:
@@ -117,8 +117,8 @@ In every session the strongest predictor is **\|delta\|** (how close a contract 
 ## Project structure
 
 ```text
-iv-spike-monitor/
-├── src/iv_spike_monitor/
+VolSpike/
+├── src/volspike/
 │   ├── config.py           # settings from env / .env
 │   ├── polygon_client.py   # Polygon REST client (pagination, key masking)
 │   ├── collector.py        # live polling loop, market-hours aware, append-only CSV
@@ -129,7 +129,7 @@ iv-spike-monitor/
 │   ├── pipeline.py         # one-call analysis used by CLI + dashboard
 │   ├── ai_analyst.py       # Claude-generated desk note
 │   ├── dashboard.py        # Streamlit app
-│   └── cli.py              # `iv-spike` command
+│   └── cli.py              # `volspike` command
 ├── tests/                  # pytest suite (analytics, spot inference, collector, ML e2e)
 ├── data/
 │   ├── raw/                # captured sessions (IWM, QQQ, AAPL)
